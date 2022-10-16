@@ -1,0 +1,38 @@
+# BlueBetter Grammar
+## Variable
+There are 2 kinds of variables in BlueBetter (no constants currently): number and string.
+(As for object, It's a set of variables. You can see 'Objects' and 'Serialization' to learn more.)
+### Create and modify
+Use `set [variable name]=[value]` to do so.
+For example:
+```
+# After this, a is an integer 5.
+set a=5
+# After this, b is an integer 3.
+set b="3"
+```
+### Calculations
+There are many kinds of calculations in BlueBetter, like:
+```
+# The result is "53" (string):
+print a+b
+# The result is "33333" (repeat "3" by 5 times):
+print b*a
+set c=6
+# 11
+print a+b
+# -1
+print a-b
+# 30
+print a*b
+```
+BlueBetter also supports `/`, `%`, `|` (**Bitwise** or), `&` (**Bitwise** and), and comparer like `>`, `<`, `=` (Here **isn't** anything like `>=`.)
+See 'Internal functions' to learn more about how to use bitwise operations between "boolean" variables.
+
+*To be written:*
+## IO Operations
+## Functions
+### Internal functions
+## Objects (Classes)
+### Internal classes
+## Serialization
