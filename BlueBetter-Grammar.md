@@ -8,8 +8,13 @@ For example:
 ```
 # After this, a is an integer 5.
 set a=5
-# After this, b is an integer 3.
+# After this, b is an string "3".
 set b="3"
+```
+You can also use `global` to declare global variables. The differences will be shown later.
+It has the same usage as `set`.
+```
+global c=4
 ```
 ### Calculations
 There are many kinds of calculations in BlueBetter, like:
