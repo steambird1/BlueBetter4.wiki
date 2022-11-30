@@ -13,6 +13,13 @@ set a=5
 # After this, b is a string "3".
 set b="3"
 ```
+The number can be typed directly, while the string must be included inside `"` like `"a"`. For `"` inside a string, use `\"` to replace it.
+For example:
+```
+print "a\"b"
+# Result: a"b
+```
+
 You can also use `global` to declare global variables. The differences will be shown later.
 It has the same usage as `set`.
 ```
