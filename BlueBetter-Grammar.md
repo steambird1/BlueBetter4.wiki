@@ -91,7 +91,7 @@ It'll keep on executing, outputing things like
 15
 18
 ...
-```.
+```
 The for-loop can also be:
 ```
 for [var]=[begin]~[end]:
