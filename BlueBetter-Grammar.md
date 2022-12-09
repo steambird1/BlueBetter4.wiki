@@ -65,10 +65,64 @@ while [expression]:
 ```
 The code will keep being executed until the `expression` is `false`.
 
-*To be implemented:*
 ### For statement
+```
+for [var]=[begin]~[end]~[step]:
+    #...
+```
+The `var` will be every value that like
+```
+for (auto var = begin; var != end; var += step)
+```
+in C/C++.
+**As you can see, the for loop won't exit until `var=end` is true. So make sure there can be `var=end`!**
+a bad example:
+```
+for i=0~4~3:
+    print i+LF
+```
+It'll keep on executing, outputing things like
+```
+0
+3
+6
+9
+12
+15
+18
+...
+```.
+The for-loop can also be:
+```
+for [var]=[begin]~[end]:
+    #...
+```
+At this time the `step` is `1`.
 
+*To be implemented:*
 ### Break and Continue
+
+### Declaration inside statements
+Inside these statements you can use `declare` instead of `set`. Here shows their difference:
+**Code 1:**
+```
+set a=6
+if 1:
+    set a=8
+    print a+LF
+print a+LF
+```
+*Result*: `88` (Outer `a` is changed as well)
+**Code 2:**
+```
+set a=6
+if 1:
+    declare a=8
+    print a+LF
+print a+LF
+```
+*Result*: `86` (Outer `a` is not changed)
+Please notices that `declare` may not be able to be used for objects.
 
 ## Functions
 ### Internal functions
