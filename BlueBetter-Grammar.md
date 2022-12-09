@@ -99,8 +99,32 @@ for [var]=[begin]~[end]:
 ```
 At this time the `step` is `1`.
 
-*To be implemented:*
 ### Break and Continue
+Inside the `for` loop or `while` loop, `break` or `continue` statements can be used to stop current loop from being executed or directly jump to the nearest `for` or `while` loop, just like normal languages. For example:
+```
+set a=0
+while 1:
+	set a=a+1
+	if a%6=0:
+		print "Six: "
+		for i=0~a:
+			if i=3:				
+				continue
+			print i+" "
+		break 
+	print a+LF	
+input
+
+```
+The result is:
+```
+1
+2
+3
+4
+5
+Six: 0 1 2 4 5
+```
 
 ### Declaration inside statements
 Inside these statements you can use `declare` instead of `set`. Here shows their difference:
