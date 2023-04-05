@@ -2,7 +2,7 @@
 **Note: Although text in the code uses spaces, you must use tab instead.**
 **You can use [NorthernLights Web IDE](https://github.com/steambird1/NorthernLights) to finish this task.**
 ## Variable
-There are 2 kinds of variables in BlueBetter (no constants currently): number and string.
+There are 2 kinds of variables in BlueBetter: number and string.
 (As for object, It's a set of variables. You can see 'Objects' and 'Serialization' to learn more.)
 ### Create and modify
 Use `set [variable name]=[value]` to do so.
@@ -25,6 +25,26 @@ It has the same usage as `set`.
 ```
 global c=4
 ```
+### Constants
+Use `const` after `=` to create a constant. For example:
+```
+set cs=const 9
+# set cs=10
+# This statement will throw an error!
+print cs
+# Result: 9
+```
+**A const object can be modified but can't be deleted. For example:**
+```
+set s=const new list
+s.append 9
+s.append 10
+s.append 11
+print s.1+LF
+# These are all OK. Result: 10
+# set s=null
+# This statement will throw an error.
+```
 ### Calculations
 There are many kinds of calculations in BlueBetter, like:
 ```
@@ -40,7 +60,7 @@ print a-b
 # 30
 print a*b
 ```
-BlueBetter also supports `/`, `%`, `|` (**Bitwise** or), `&` (**Bitwise** and), and comparer like `>`, `<`, `=` (Here **isn't** anything like `>=`.)
+BlueBetter also supports `/`, `%`, `|` (**Bitwise** or), `&` (**Bitwise** and), `||` and `&&` (Logical), and comparer like `>`, `<`, `>=`, `<=`, `<>` (Judge if two values aren't equal), and `=` (Judge if two values are equal; **`==` doesn't exist!**).
 See 'Internal functions' to learn more about how to use bitwise operations between "boolean" variables.
 
 ## Structures
@@ -176,6 +196,7 @@ For example (Not all functions are listed):
 | Function | Parameters | Usage |
 | :---: | :---: | :---: |
 | random | (None) | Return a random number |
+| boolean | `x` | Convert `x` to boolean value (0 (`false`) for 0, null, and empty string; 1 for other things))
 | isnull | `x` | Return if `x` is null |
 | len | `x` | Return the length of **string** `x` |
 | input | (None) | Read a **line** from command line |
