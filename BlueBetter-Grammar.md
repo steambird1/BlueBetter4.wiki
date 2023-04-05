@@ -1,6 +1,6 @@
 # BlueBetter Grammar
 **Note: Although text in the code uses spaces, you must use tab instead.**
-
+**You can use [NorthernLights Web IDE](https://github.com/steambird1/NorthernLights) to finish this task.**
 ## Variable
 There are 2 kinds of variables in BlueBetter (no constants currently): number and string.
 (As for object, It's a set of variables. You can see 'Objects' and 'Serialization' to learn more.)
@@ -146,10 +146,50 @@ if 1:
 print a+LF
 ```
 *Result*: `86` (Outer `a` is not changed)
-Please notices that `declare` may not be able to be used for objects.
 
 ## Functions
+BlueBetter allows you to create and call functions like other languages. For example:
+```
+function foo x y:
+   return x*y+x+y
+# Parameters here (while declaring) MUSTN'T include ','.
+print foo 3,4
+# Parameters here (while calling) MUST include ','.
+# Result: 19
+```
+Please notices that functions have the least priority while calculating.
+To elevate the permission of the expressions as parameters, use `(` and `)`. For example:
+```
+function foo x y:
+   return x*y+x+y
+print foo 3,4+3
+# = (foo 3,4)+3
+# Result: 22
+print LF
+print foo 3,(4+3)
+# = foo 3,7
+# Result: 31
+```
 ### Internal functions
+Here are plenty of internal functions which implements different methods.
+For example (Not all functions are listed):
+| Function | Parameters | Usage |
+| :---: | :---: | :---: |
+| random | (None) | Return a random number |
+| isnull | `x` | Return if `x` is null |
+| len | `x` | Return the length of **string** `x` |
+| input | (None) | Read a **line** from command line |
+| ord | `x` | Get the ASCII code of char `x` |
+| chr | `x` | Get the character from ASCII code `x` |
+| time | (None) | Get current timestamp |
+| clock | (None) | Get current program clock (Use `CLOCKS_PER_SEC` with it, like C/C++) |
+| sin, cos, tan, asin, acos, atan, sqrt | `x` | Mathematical calculations |
+| trim | `x` | Remove EOF, LF, CR of string `x` |
+| find | `origin,finder` | Find `finder` in string `origin` |
+| find_last | `origin,finder` | Find last `finder` in string `origin` |
+
+See "Intelligence Analyzer" in NorthernLights to learn more.
+
 ## Objects (Classes)
 ### Internal classes
 ## Serialization
