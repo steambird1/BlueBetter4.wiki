@@ -63,6 +63,8 @@ print a*b
 BlueBetter also supports `/`, `%`, `|` (**Bitwise** or), `&` (**Bitwise** and), `||` and `&&` (Logical), and comparer like `>`, `<`, `>=`, `<=`, `<>` (Judge if two values aren't equal), and `=` (Judge if two values are equal; **`==` doesn't exist!**).
 See 'Internal functions' to learn more about how to use bitwise operations between "boolean" variables.
 
+Besides, BlueBetter supports `:` operator to get a member of an object dynamically. See 'Objects' below to learn more.
+
 ## Structures
 BlueBetter supports these structures:
 ### If-else statement
@@ -197,7 +199,7 @@ For example (Not all functions are listed):
 | :---: | :---: | :---: |
 | random | (None) | Return a random number |
 | boolean | `x` | Convert `x` to boolean value (0 (`false`) for 0, null, and empty string; 1 for other things))
-| isnull | `x` | Return if `x` is null |
+| isnull | `x` | Return if `x` is null, or is an object (Before Version 1.31) |
 | len | `x` | Return the length of **string** `x` |
 | input | (None) | Read a **line** from command line |
 | ord | `x` | Get the ASCII code of char `x` |
@@ -210,7 +212,99 @@ For example (Not all functions are listed):
 | find_last | `origin,finder` | Find last `finder` in string `origin` |
 
 See "Intelligence Analyzer" in NorthernLights to learn more.
+You can also look for a full reference table in this Wiki.
+
+## Properties
+Properties are special variables, which can be "normally" read or written.
+However, the reading or writting operation can call a function. For example,
+```
+property get a:
+	return 5
+	
+property set a:
+	print "Setting a!"
+	
+# Printing 5:
+print a
+# Making no result besides outputting "Setting a".
+set a=6
+```
+
+Besides, you can stop users from reading or writing properties, by using `noget`
+or `noset`:
+```
+property noget a
+property noset a
+	
+# Both of the following statements will raise an error:
+print a
+set a=6
+```
+This will probably output:
+```
+On a, Line 1
+Bad use of property a (this might be because the method is disallowed)
+
+On Property Set:a, Line 1
+Bad use of property a (this might be because the method is disallowed)
+```
 
 ## Objects (Classes)
+### Basic Use: Members and Functions
+Objects in BlueBetter are a set of variables with type information. For example,
+```
+set a=new object
+set a.b=5
+```
+Works the same as:
+```
+# This is because the variable should exist
+set a=undefined
+# This is the type information
+set a.__type__="object"
+# This is the member we hoped
+set a.b=5
+```
+Objects support the operations of their classes (if available). To call a member function or properties,
+simply use `.` to connect object with the function. For example, as for a list, `append` will add a list into the end of the list (like `push_back` in C++):
+```
+set a=new list
+a.append 5
+```
+To get values of members of certain objects, you should use `.` as well. For example, after executing the code above, the `a` list will have an element which has value `5`. To read this:
+```
+# This is because the name of the member is '0'.
+print a.0
+# However,
+set b=0
+# The following code will not work, because this will consider 'b'
+# as a name:
+# print a.b
+# You should use the operator ':' instead:
+print a:b
+```
+**Please notice that:** When two or more `:` operator combines, it will work like
+```
+set a=new object
+set a.w=new object
+set a.w.q=6
+set r="w"
+set s="q"
+print a:r:s
+# This will return 6, because ':' actually takes the place of '.' dynamicly.
+# To get the expected result through member named (r:s) (getting element s
+# from the object r), use:
+# print a:(r:s)
+```
+### Inheritances, Abstraction And Sharing Classes
+#### Inheritances
+Like most of languages, classes in BlueBetter can inherit other classes.
+For example, from the Intelligent Analyzer, you can see that `array` is inherited
+from `list`. This means that features, including functions and properties, in `list`,
+can all be used as usual.
+
+#### Abstraction (Must-inherit Classes)
+#### Shared Member or Shared Classes
+
 ### Internal classes
 ## Serialization
