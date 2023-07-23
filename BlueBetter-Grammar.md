@@ -304,7 +304,11 @@ from `list`. This means that features, including functions and properties, in `l
 can all be used as usual.
 
 #### Abstraction (Must-inherit Classes)
+Must-inherit classes are like interfaces, which users must inherit them and implement them to use. Directly creating must-inherit objects will raise errors.
+
 #### Shared Member or Shared Classes
+Shared members and classes become static things. They can't be accessed through object. Instead, directly use class name to access them.
+Shared classes can't create any object.
 
 ### Internal classes
 ## Serialization
