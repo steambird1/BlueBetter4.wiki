@@ -308,7 +308,44 @@ Must-inherit classes are like interfaces, which users must inherit them and impl
 
 #### Shared Member or Shared Classes
 Shared members and classes become static things. They can't be accessed through object. Instead, directly use class name to access them.
-Shared classes can't create any object.
+Shared classes can't create any object. For example,
+```
+class a:
+	shared class
+	function t:
+		print "Hello world!"+LF
+		
+class b:
+	shared r
+	shared u
+	function r x y:
+		print x+y+LF
+	function s:
+		print "Normal member function"+LF
+
+set q=new b
+b.r 6,7
+b.s
+q.r 3,5
+q.s
+b.aaa
+set w=new a
+set b.u=12345
+print b.u+LF
+a.t
+input
+```
+This will output (error display is included):
+```
+13
+8
+Normal member function
+On Main function, Line 19
+Warning: class a is not allowed to create object.
+
+12345
+Hello world!
+```
 
 ### Internal classes
 ## Serialization
